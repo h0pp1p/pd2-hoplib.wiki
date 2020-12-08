@@ -32,8 +32,8 @@ TestMod.settings = {
 }
 TestMod.values ={
   value = {
-   items = { "dialog_yes", "dialog_no },
-   priority = 99
+    items = { "dialog_yes", "dialog_no },
+    priority = 99
   }
 }
 
@@ -60,7 +60,7 @@ TestMod.settings = {
 }
 TestMod.values ={
   submenu = {
-   items = { "dialog_yes", "dialog_no }
+    items = { "dialog_yes", "dialog_no }
   }
 }
 
