@@ -21,7 +21,8 @@ In the above example a new menu will be created in the BLT Mod Options, the sett
 
 You can provide additional settings for creating the menu elements via the optional ``values`` argument. This parameter should be a table with keys of same name as the keys in your main settings table and the values for them should be tables containing some information about that specific setting. For settings containing number values, if the table contains an ``items`` entry, this is used to make a multi-select menu element instead of the default slider.  
 You can specify ``min``, ``max`` and ``step`` for a slider, which will control the minimum and maximum allowed values of that menu element, as well as the step size when the arrow keys are pressed on it. The defaults are ``min = 0``, ``max = 1`` and ``step = 0.1``.  
-Lastly you can specify the priority for the created menu element of a setting, which determines the sorting of elements. By default, menu elements will be sorted alphabetically by their settings name, you can overwrite that by specifying a ``priority`` value.  
+You can also specify the priority for the created menu element of a setting, which determines the sorting of elements. By default, menu elements will be sorted alphabetically by their settings name, you can overwrite that by specifying a ``priority`` value.  
+Lastly, you can add a callback function that is execute whenever that setting is changed by adding the ``callback`` key.
   
 Changing the code from the first example:
 ```lua
@@ -33,7 +34,8 @@ TestMod.settings = {
 TestMod.values ={
   value = {
     items = { "dialog_yes", "dialog_no },
-    priority = 99
+    priority = 99,
+    callback = function () log("menu item has been changed") end
   }
 }
 
@@ -43,7 +45,7 @@ Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", f
 end)
 ```
 
-This would result in the ``value`` setting turning into a multi-select instead and being displayed as the first element of the menu.  
+This would result in the ``value`` setting turning into a multi-select instead and being displayed as the first element of the menu. The callback function will be called everytime the selection of the multi-select changes.  
 
 ### Sub-Menus
 
