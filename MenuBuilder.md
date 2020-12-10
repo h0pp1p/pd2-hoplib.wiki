@@ -33,7 +33,7 @@ TestMod.settings = {
 }
 TestMod.values ={
   value = {
-    items = { "dialog_yes", "dialog_no },
+    items = { "dialog_yes", "dialog_no" },
     priority = 99,
     callback = function () log("menu item has been changed") end
   }
