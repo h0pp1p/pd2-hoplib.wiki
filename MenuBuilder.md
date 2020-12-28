@@ -22,7 +22,7 @@ In the above example a new menu will be created in the BLT Mod Options, the sett
 You can provide additional settings for creating the menu elements via the optional ``params`` argument. This parameter should be a table with keys of same name as the keys in your main settings table and the values for them should be tables containing some information about that specific setting. For settings containing number values, if the table contains an ``items`` entry, this is used to make a multi-select menu element instead of the default slider.  
 You can specify ``min``, ``max`` and ``step`` for a slider, which will control the minimum and maximum allowed values of that menu element, as well as the step size when the arrow keys are pressed on it. The defaults are ``min = 0``, ``max = 1`` and ``step = 0.1``.  
 You can also specify the priority for the created menu element of a setting, which determines the sorting of elements. By default, menu elements will be sorted in the order they are added (which depends on Lua's table keys), you can overwrite that by specifying a ``priority`` value.  
-Lastly, you can add a callback function that is execute whenever that setting is changed by adding the ``callback`` key.
+Lastly, you can add a callback function that is executed whenever that setting is changed by adding the ``callback`` key.
   
 Changing the code from the first example:
 ```lua
@@ -60,9 +60,9 @@ TestMod.settings = {
     value2 = 0
   }
 }
-TestMod.values ={
+TestMod.values = {
   submenu = {
-    items = { "dialog_yes", "dialog_no }
+    items = { "dialog_yes", "dialog_no" }
   }
 }
 
