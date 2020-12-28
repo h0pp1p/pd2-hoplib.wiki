@@ -15,7 +15,7 @@ Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", f
 end)
 ```
 
-In the above example a new menu will be created in the BLT Mod Options, the setting ``toggle`` will turn into a checkbox and the setting ``value`` will turn into a slider with a minimum value of 0 and a maximum value of 1. The checkbox will be the first element in the menu.  
+In the above example a new menu will be created in the BLT Mod Options, the setting ``toggle`` will turn into a checkbox and the setting ``value`` will turn into a slider with a minimum value of 0 and a maximum value of 1.
 
 ### Customizing settings
 
