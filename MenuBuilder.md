@@ -39,9 +39,9 @@ TestMod.values ={
   }
 }
 
-local builder = MenuBuilder:new("test_mod", TestMod.settings)
+local builder = MenuBuilder:new("test_mod", TestMod.settings, TestMod.values)
 Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
-  builder:create_menu(nodes, TestMod.values)
+  builder:create_menu(nodes)
 end)
 ```
 
@@ -66,9 +66,9 @@ TestMod.values = {
   }
 }
 
-local builder = MenuBuilder:new("test_mod", TestMod.settings)
+local builder = MenuBuilder:new("test_mod", TestMod.settings, TestMod.values)
 Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
-  builder:create_menu(nodes, TestMod.values)
+  builder:create_menu(nodes)
 end)
 ```
 
