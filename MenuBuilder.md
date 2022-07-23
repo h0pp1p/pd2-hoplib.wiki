@@ -74,6 +74,24 @@ end)
 
 This will result in a sub-menu with both the ``value1`` and ``value2`` setting turning into a multi-select element.
 
+### Buttons
+
+A setting which has a function as its value will result in a button menu element that executes that function when clicked.  
+
+Example of a button that prints text to the log file when it's clicked:
+```lua
+TestMod.settings = {
+  button = function ()
+    log("Hello World!")
+  end
+}
+
+local builder = MenuBuilder:new("test_mod", TestMod.settings)
+Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
+  builder:create_menu(nodes)
+end)
+```
+
 ### Saving and loading
 
 Note that you don't have to call the ``save_settings`` or ``load_settings`` functions manually in most cases. Settings are loaded when the ``MenuBuilder`` is created and saved whenever you leave the mod options menu. The functions are there in case you need to save/load data manually for some special usecase.  
