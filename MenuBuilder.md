@@ -22,6 +22,7 @@ In the above example a new menu will be created in the BLT Mod Options, the sett
 You can provide additional settings for creating the menu elements via the optional ``params`` argument. This parameter should be a table with keys of same name as the keys in your main settings table and the values for them should be tables containing some information about that specific setting. For settings containing number values, if the table contains an ``items`` entry, this is used to make a multi-select menu element instead of the default slider.  
 You can specify ``min``, ``max`` and ``step`` for a slider, which will control the minimum and maximum allowed values of that menu element, as well as the step size when the arrow keys are pressed on it. The defaults are ``min = 0``, ``max = 1`` and ``step = 0.1``.  
 You can also specify the priority for the created menu element of a setting, which determines the sorting of elements. By default, menu elements will be sorted in the order they are added (which depends on Lua's table keys), you can overwrite that by specifying a ``priority`` value.  
+If you want to add some padding around specific menu entries, you can specify a ``divider`` value which will put some space before or after the element, depending on the value. A negative number will put a divider of that size before the menu entry, positive number will put it after the entry.  
 Lastly, you can add a callback function that is executed whenever that setting is changed by adding the ``callback`` key.
   
 Changing the code from the first example:
@@ -35,6 +36,7 @@ TestMod.values ={
   value = {
     items = { "dialog_yes", "dialog_no" },
     priority = 99,
+    divider = 16,
     callback = function () log("menu item has been changed") end
   }
 }
@@ -45,7 +47,7 @@ Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", f
 end)
 ```
 
-This would result in the ``value`` setting turning into a multi-select instead and being displayed as the first element of the menu. The callback function will be called everytime the selection of the multi-select changes.  
+This would result in the ``value`` setting turning into a multi-select instead and being displayed as the first element of the menu. The menu entry will have a spacing of 16 pixels to the next entry and the callback function will be called everytime the selection of the multi-select changes.  
 
 ### Sub-Menus
 
