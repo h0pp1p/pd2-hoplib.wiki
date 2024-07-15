@@ -9,9 +9,7 @@ TestMod.settings = {
 }
 
 local builder = MenuBuilder:new("test_mod", TestMod.settings)
-Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
-  builder:create_menu(nodes)
-end)
+builder:create_menu_build_hook()
 ```
 
 In the above example a new menu will be created in the BLT Mod Options, the setting `toggle` will turn into a checkbox and the setting `value` will turn into a slider with a minimum value of 0 and a maximum value of 1.
@@ -57,9 +55,7 @@ TestMod.values = {
 }
 
 local builder = MenuBuilder:new("test_mod", TestMod.settings, TestMod.values)
-Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
-  builder:create_menu(nodes)
-end)
+builder:create_menu_build_hook()
 ```
 
 This would result in the `value` setting turning into a multi-select instead and being displayed as the first element of the menu. The menu entry will have a spacing of 16 pixels to the next entry and the callback function will be called everytime the selection of the multi-select changes.  
@@ -84,9 +80,7 @@ TestMod.values = {
 }
 
 local builder = MenuBuilder:new("test_mod", TestMod.settings, TestMod.values)
-Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
-  builder:create_menu(nodes)
-end)
+builder:create_menu_build_hook()
 ```
 
 This will result in a sub-menu with both the `value1` and `value2` setting turning into a multi-select element.
@@ -104,9 +98,7 @@ TestMod.settings = {
 }
 
 local builder = MenuBuilder:new("test_mod", TestMod.settings)
-Hooks:Add("MenuManagerBuildCustomMenus", "MenuManagerBuildCustomMenusTestMod", function(menu_manager, nodes)
-  builder:create_menu(nodes)
-end)
+builder:create_menu_build_hook()
 ```
 
 ### Localization
